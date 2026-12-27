@@ -22,8 +22,8 @@ export const site = {
     whatsappText: 'Hola, quiero pedir el diagnóstico gratis para mi restaurante.',
     city: 'Palma de Mallorca',
     region: 'Illes Balears',
-    /** Vacío = no se muestra en /contacto/. Pendiente de confirmar: lunes a viernes, 9:00–18:00 [VALIDAR]. */
-    hours: [] as { days: string; time: string }[],
+    /** Vacío = no se muestra en /contacto/. Debe coincidir con la ficha de Google. */
+    hours: [{ days: 'Lunes a viernes', time: '9:00–18:00' }] as { days: string; time: string }[],
     /** El mapa y las indicaciones apuntan al centro de Palma, no al domicilio del titular. */
     mapsHref: 'https://www.google.com/maps/search/?api=1&query=Palma+de+Mallorca',
   },
