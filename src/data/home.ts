@@ -134,7 +134,7 @@ export const reasons: Reason[] = [
   {
     icon: 'idiomas',
     title: 'También para el turista',
-    text: 'Contenido y ficha de Google en español, inglés y alemán. El agente de IA atiende llamadas en 6 idiomas.',
+    text: 'Contenido y ficha de Google en español, inglés y alemán. El agente de IA habla esos tres, catalán, francés e italiano.',
   },
   {
     icon: 'cerca',
