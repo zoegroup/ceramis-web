@@ -72,7 +72,7 @@ const service: Service = {
       { label: 'Ticket medio por persona', value: '18 €' },
     ],
     result: { label: 'Facturación extra al mes', value: '720 €' },
-    note: '[EJEMPLO] Descuenta el coste del premio. Es un ejemplo ilustrativo, no una promesa de resultados.',
+    note: 'Descuenta el coste del premio. Es un ejemplo ilustrativo, no una promesa de resultados.',
   },
   pricing: {
     kind: 'single',

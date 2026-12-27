@@ -33,7 +33,7 @@ const schema = {
   image: new URL(ogImage.src, base).href,
   datePublished: date.toISOString(),
   dateModified: (updated ?? date).toISOString(),
-  author: { '@type': 'Organization', name: author, url: site.url },
+  author: { '@type': 'Organization', name: author, url: new URL('/sobre-nosotros/', base).href },
   publisher: { '@id': schemaIds.organization },
   mainEntityOfPage: url,
   inLanguage: 'es-ES',
@@ -65,11 +65,21 @@ const schema = {
       <h1>{title}</h1>
       <p class="lead">{description}</p>
       <p class="post__meta">
-        <span>{author}</span>
+        <a href="/sobre-nosotros/">{author}</a>
         <span aria-hidden="true">·</span>
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
         <span aria-hidden="true">·</span>
         <span>{minutes} min de lectura</span>
+        {
+          updated && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                Actualizado el <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+              </span>
+            </>
+          )
+        }
       </p>
     </header>
 
@@ -184,6 +194,9 @@ const schema = {
     gap: 0.5rem;
     font-size: var(--fs-small);
     color: var(--c-ink-soft);
+  }
+  .post__meta a {
+    color: inherit;
   }
   .post__cover :global(img) {
     width: 100%;

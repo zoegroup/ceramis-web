@@ -20,7 +20,8 @@ interface Field {
 }
 
 // Valores por defecto: 18 € por persona y 2 personas por reserva (dato del cliente).
-// Llamadas perdidas y % de conversión son orientativos. [VALIDAR]
+// % que reservaría: en 1,2 millones de llamadas a restaurantes de EE. UU., el 38 % eran para reservar
+// (Maple, 2025). Llamadas perdidas: valor de partida, el usuario pone el suyo.
 const fields: Field[] = [
   { name: 'llamadas', label: 'Llamadas perdidas por semana', hint: 'Las que nadie coge: en servicio, fuera de horario o en tu día de cierre.', min: 0, max: 150, step: 1, value: 20, unit: '' },
   { name: 'porcentaje', label: 'De ellas, % que acabaría reservando', hint: 'No todas las llamadas son para reservar.', min: 0, max: 100, step: 5, value: 40, unit: '%' },

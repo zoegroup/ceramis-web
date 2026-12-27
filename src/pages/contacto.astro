@@ -54,16 +54,18 @@ const waitlist = Object.fromEntries(services.filter((s) => !s.available).map((s)
             <p class="eyebrow">Dónde estamos</p>
             <p>{site.contact.city}. Vamos a tu restaurante.</p>
           </li>
-          <li>
-            <p class="eyebrow">Horario</p>
-            {
-              site.contact.hours.map((h) => (
-                <p>
-                  {h.days}: {h.time}
-                </p>
-              ))
-            }
-          </li>
+          {
+            site.contact.hours.length > 0 && (
+              <li>
+                <p class="eyebrow">Horario</p>
+                {site.contact.hours.map((h) => (
+                  <p>
+                    {h.days}: {h.time}
+                  </p>
+                ))}
+              </li>
+            )
+          }
         </ul>
       </div>
 

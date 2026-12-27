@@ -23,6 +23,9 @@ import { problems } from '@/data/home';
               <span>{p.figureLabel}</span>
             </p>
             <p class="problems__text">{p.text}</p>
+            <p class="problems__source">
+              Fuente: <a href={p.source.href} target="_blank" rel="noopener">{p.source.label}</a>
+            </p>
           </li>
         ))
       }
@@ -93,6 +96,14 @@ import { problems } from '@/data/home';
   }
   .problems__text {
     color: var(--c-ink-soft);
+  }
+  .problems__source {
+    font-size: var(--fs-small);
+    color: var(--c-ink-soft);
+  }
+  .problems__source a {
+    color: inherit;
+    text-underline-offset: 0.2em;
   }
 
   @media (max-width: 899.98px) {

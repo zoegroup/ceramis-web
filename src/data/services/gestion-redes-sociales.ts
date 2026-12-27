@@ -14,7 +14,7 @@ const service: Service = {
   metaDescription:
     'Community manager para restaurantes en Mallorca: estrategia, grabación, edición y métricas. Planes desde 390 €/mes con resultados medibles.',
   intro:
-    'No vendemos publicaciones sueltas: un sistema mensual de estrategia, grabación, contenido y medición para que más gente te encuentre, te elija y vuelva.',
+    'Para bares, cafeterías y restaurantes de Palma y toda Mallorca. No vendemos publicaciones sueltas: un sistema mensual de estrategia, grabación, contenido y medición para que más gente te encuentre, te elija y vuelva.',
   fromPrice: 390,
   pains: [
     {
@@ -78,7 +78,7 @@ const service: Service = {
       { label: 'Ticket medio por mesa (2 × 18 €)', value: '36 €' },
     ],
     result: { label: 'Facturación nueva al mes', value: '540 €' },
-    note: '[EJEMPLO] Sin contar las visitas repetidas. En el primer mes medimos tu punto de partida y fijamos objetivos con tus datos reales.',
+    note: 'Es un ejemplo, no una promesa, y no cuenta las visitas repetidas. En el primer mes medimos tu punto de partida y fijamos objetivos con tus datos reales.',
   },
   pricing: {
     kind: 'plans',
@@ -111,6 +111,18 @@ const service: Service = {
   },
   terms: 'Permanencia mínima de 3 meses: el primero construye la base, el segundo valida y el tercero escala. Después, mensual.',
   faq: [
+    {
+      q: '¿Cuánto cuesta un community manager para un restaurante en Mallorca?',
+      a: 'Con CERAMIS, de 390 a 1.090 € al mes sin IVA, más una cuota de alta única de 190 o 290 €. Incluye estrategia, grabación en tu local, edición, publicación e informe. El precio cambia según las piezas, las sesiones de grabación y si llevamos mensajes y publicidad.',
+    },
+    {
+      q: '¿Vais al restaurante a grabar?',
+      a: 'Sí. Grabamos en tu local, con guion y lista de tomas, de 1 a 4 sesiones al mes de hasta 2 horas según el plan. Estamos en Palma y trabajamos en toda Mallorca.',
+    },
+    {
+      q: '¿Publicáis en otros idiomas para el turista?',
+      a: 'Sí. Preparamos contenido en español, inglés y alemán según el público de tu zona y la temporada.',
+    },
     {
       q: '¿Por qué hay permanencia de 3 meses?',
       a: 'Porque los resultados en redes llegan a medio plazo: el primer mes construye la base, el segundo valida qué funciona y el tercero escala lo que funciona. Después, la renovación es mensual.',

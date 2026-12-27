@@ -76,7 +76,7 @@ const service: Service = {
       { label: 'Ticket medio por mesa (2 × 18 €)', value: '36 €' },
     ],
     result: { label: 'Facturación nueva al mes', value: '360 €' },
-    note: '[EJEMPLO] Más del doble de la cuota mensual. Medimos llamadas, rutas y clics reales desde el primer mes.',
+    note: 'Es un ejemplo, no una promesa: aquí sale a más del doble de la cuota mensual. Medimos llamadas, rutas y clics reales desde el primer mes.',
   },
   pricing: {
     kind: 'single',
