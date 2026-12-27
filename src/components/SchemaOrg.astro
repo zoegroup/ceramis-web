@@ -48,6 +48,12 @@ const graph: Record<string, unknown>[] = [
     telephone: site.contact.phoneHref,
     priceRange: '50 € – 1.090 € al mes',
     currenciesAccepted: 'EUR',
+    openingHoursSpecification: site.contact.hours.map(({ dayOfWeek, opens, closes }) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek,
+      opens,
+      closes,
+    })),
     address: {
       '@type': 'PostalAddress',
       streetAddress: legal.street,
@@ -68,7 +74,7 @@ const graph: Record<string, unknown>[] = [
       areaServed: 'ES',
       availableLanguage: ['es', 'en'],
     },
-    founder: { '@type': 'Person', name: legal.holder },
+    founder: { '@type': 'Person', name: legal.holder, jobTitle: 'Fundador', url: `${site.url}/sobre-nosotros/` },
     knowsAbout: [
       'Marketing para restaurantes',
       'Marketing para bares y cafeterías',

@@ -7,7 +7,9 @@ import '@fontsource/jost/latin-700.css';
 import '@fontsource/playfair-display/latin-600-italic.css';
 import '@fontsource/playfair-display/latin-700-italic.css';
 // Ruta relativa a propósito: el campo "exports" de @fontsource no expone los .woff2.
+import jost400 from '../../node_modules/@fontsource/jost/files/jost-latin-400-normal.woff2?url';
 import jost500 from '../../node_modules/@fontsource/jost/files/jost-latin-500-normal.woff2?url';
+import playfair600 from '../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-600-italic.woff2?url';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
 import '@/styles/typography.css';
@@ -50,7 +52,9 @@ const { transparentHeader = false, pageType, ...seo } = Astro.props;
         document.addEventListener('astro:after-swap', set);
       })();
     </script>
+    <link rel="preload" href={jost400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={jost500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={playfair600} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <SEO {...seo} />
     <SchemaOrg title={seo.title} description={seo.description} pageType={pageType} noindex={seo.noindex} />

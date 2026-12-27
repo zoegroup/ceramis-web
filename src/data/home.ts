@@ -5,27 +5,41 @@ export interface Problem {
   figure: string;
   figureLabel: string;
   text: string;
+  /** De dónde sale la cifra. Toda cifra publicada lleva fuente enlazada. */
+  source: { label: string; href: string };
 }
 
-/** Las tres fugas de la home, con cifras validadas por CERAMIS. */
+/** Las tres fugas de la home. */
 export const problems: Problem[] = [
   {
     title: 'Llamadas perdidas',
-    figure: '1 de cada 4',
-    figureLabel: 'llamadas en hora punta se quedan sin contestar',
+    figure: '4 de cada 10',
+    figureLabel: 'llamadas a un restaurante son para reservar',
     text: 'En pleno servicio nadie puede coger el teléfono. Ese cliente no deja mensaje: llama al restaurante de al lado.',
+    source: {
+      label: 'Maple, 1,2 millones de llamadas en EE. UU. (2025)',
+      href: 'https://www.maple.inc/blog/the-state-of-restaurant-phone-communication-insights-from-1-million-calls',
+    },
   },
   {
     title: 'Clientes que no vuelven',
-    figure: '5×',
+    figure: 'De 5 a 25×',
     figureLabel: 'más caro captar un cliente nuevo que mantener uno',
     text: 'Vienen, les encanta y no vuelven. No por nada malo: simplemente nadie les dio un motivo para repetir.',
+    source: {
+      label: 'Harvard Business Review, vía U.S. Chamber of Commerce',
+      href: 'https://www.uschamber.com/co/grow/customers/customer-retention-guide',
+    },
   },
   {
     title: 'Falta de clientes nuevos',
-    figure: '8 de cada 10',
-    figureLabel: 'personas buscan en Google o Instagram antes de elegir dónde comer',
-    text: 'Si tu ficha está a medias y tus redes paradas, no existes para quien todavía no te conoce.',
+    figure: '6 de cada 10',
+    figureLabel: 'comensales en España descartan un restaurante si ven malas opiniones antes de reservar',
+    text: 'Si tu ficha de Google está a medias, tus reseñas sin respuesta y tus redes paradas, no existes para quien todavía no te conoce.',
+    source: {
+      label: 'TheFork, más de 6.000 usuarios en España (2026)',
+      href: 'https://www.vinetur.com/20260715104301/el-62-de-los-espanoles-descarta-un-restaurante-por-sus-malas-resenas-antes-de-reservar.html',
+    },
   },
 ];
 
@@ -120,7 +134,7 @@ export const reasons: Reason[] = [
   {
     icon: 'idiomas',
     title: 'También para el turista',
-    text: 'Contenido y ficha de Google en español, inglés y alemán. El agente de IA atiende llamadas en 6 idiomas.',
+    text: 'Contenido y ficha de Google en español, inglés y alemán. El agente de IA habla esos tres, catalán, francés e italiano.',
   },
   {
     icon: 'cerca',

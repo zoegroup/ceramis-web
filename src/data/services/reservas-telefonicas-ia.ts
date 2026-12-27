@@ -14,7 +14,7 @@ const service: Service = {
   metaDescription:
     'Agente de voz que contesta cada llamada 24/7 en 6 idiomas, gestiona reservas y envía recordatorios por SMS. Desde 249 €/mes, sin permanencia.',
   intro:
-    'Un agente de voz con inteligencia artificial atiende las llamadas de tu restaurante 24 horas al día y gestiona las reservas sin que tu equipo tenga que coger el teléfono.',
+    'Un agente de voz con inteligencia artificial atiende las llamadas de tu restaurante 24 horas al día y gestiona las reservas sin que tu equipo tenga que coger el teléfono. Lo configuramos desde Palma para restaurantes de toda Mallorca.',
   fromPrice: 249,
   pains: [
     {
@@ -37,7 +37,7 @@ const service: Service = {
     },
     {
       title: 'Turistas atendidos en su idioma',
-      text: 'Habla en 6 idiomas con voz natural. En Mallorca, eso son mesas que hoy se pierden.',
+      text: 'Habla español, catalán, inglés, alemán, francés e italiano con voz natural. En Mallorca, eso son mesas que hoy se pierden.',
     },
     {
       title: 'Menos mesas vacías',
@@ -56,7 +56,7 @@ const service: Service = {
   ],
   features: [
     { title: 'Atención 24/7', text: 'Contesta todas las llamadas, también en hora punta y con el local cerrado.' },
-    { title: '6 idiomas con voz natural', text: 'Atiende a locales y turistas en su idioma.' },
+    { title: '6 idiomas con voz natural', text: 'Español, catalán, inglés, alemán, francés e italiano.' },
     { title: 'Reservas en tiempo real', text: 'Crea, modifica y cancela según la disponibilidad real del local.' },
     { title: 'Confirmación y recordatorio por SMS', text: 'Incluidos en la cuota, para reducir las mesas vacías.' },
     { title: 'Origen de cada cliente', text: 'Pregunta cómo te ha conocido y lo registra en el portal.' },
@@ -94,6 +94,22 @@ const service: Service = {
   },
   terms: 'Mensual, sin permanencia. La cuota de alta no es reembolsable.',
   faq: [
+    {
+      q: '¿En qué idiomas contesta el agente?',
+      a: 'En seis: español, catalán, inglés, alemán, francés e italiano.',
+    },
+    {
+      q: '¿Cuánto cuesta un agente de IA para atender el teléfono del restaurante?',
+      a: '249 € al mes sin IVA, con hasta 300 llamadas y los SMS de confirmación y recordatorio incluidos, más 390 € de alta única por la configuración, las pruebas y la formación. Sin permanencia.',
+    },
+    {
+      q: '¿En qué se diferencia de un contestador o de un menú de opciones?',
+      a: 'Un contestador guarda un mensaje y un menú te hace pulsar teclas. El agente conversa: entiende lo que pide el cliente, mira la disponibilidad real y crea, cambia o cancela la reserva en esa misma llamada.',
+    },
+    {
+      q: '¿Puede contestar solo cuando mi equipo no llega?',
+      a: 'Depende de las opciones de desvío de tu operador. Muchos permiten desviar solo si no contestas o si la línea está ocupada. Lo revisamos contigo en la configuración.',
+    },
     {
       q: '¿Mis clientes sabrán que hablan con una IA?',
       a: 'Sí. El agente se identifica como asistente de inteligencia artificial al inicio de cada llamada, como exige la normativa europea. Habla con voz natural y en 6 idiomas.',

@@ -43,11 +43,14 @@ const manifest = JSON.parse(readFileSync('public/hero/manifest.json', 'utf8')) a
 
       <div class="hero__step hero__step--intro" data-step="0">
         <div class="hero__top">
-          <p class="eyebrow">Agencia de marketing para restaurantes · Mallorca</p>
-          <h1 id="hero-title" class="hero__title">Llenamos tu restaurante. <em>Siempre.</em></h1>
+          {/* El H1 incluye la línea superior: dice qué somos y dónde, sin cambiar el diseño. */}
+          <h1 id="hero-title">
+            <span class="eyebrow hero__kicker">Agencia de marketing para restaurantes en Mallorca</span>{' '}
+            <span class="hero__title">Llenamos tu restaurante. <em>Siempre.</em></span>
+          </h1>
         </div>
         <div class="hero__bottom">
-          <p class="hero__lead">Captamos clientes nuevos, llenamos tus mesas y hacemos que vuelvan.</p>
+          <p class="hero__lead">Captamos clientes nuevos para bares, cafeterías y restaurantes, y hacemos que vuelvan.</p>
           <div class="hero__ctas">
             <Button href="#diagnostico" size="lg">{primaryCta.label}</Button>
             <Button href="#servicios" variant="secondary" size="lg">Ver servicios</Button>
@@ -128,6 +131,10 @@ const manifest = JSON.parse(readFileSync('public/hero/manifest.json', 'utf8')) a
   }
   .hero__canvas {
     display: none;
+  }
+  .hero__title,
+  .hero__kicker {
+    display: block;
   }
   .hero__title {
     font-size: var(--fs-h1);

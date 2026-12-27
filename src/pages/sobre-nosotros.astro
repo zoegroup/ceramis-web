@@ -7,11 +7,17 @@ import LogoGrid from '@/components/LogoGrid.astro';
 import CtaSection from '@/components/CtaSection.astro';
 import { values } from '@/data/values';
 import { nameStory, team, whyHospitality } from '@/data/about';
+import { isPlaceholder } from '@/data/site';
+
+// Lo que siga con huecos en src/data/about.ts no se publica: aparece solo al completarlo.
+const story = nameStory.paragraphs.filter((p) => !isPlaceholder(p));
+const showQuote = ![nameStory.quote, nameStory.quoteAuthor].some(isPlaceholder);
+const members = team.filter((m) => ![m.name, m.role, m.bio].some(isPlaceholder));
 ---
 
 <BaseLayout pageType="AboutPage"
   title="Sobre nosotros: marketing solo para hostelería | CERAMIS"
-  description="Somos una agencia joven de Palma que solo trabaja con bares, cafeterías y restaurantes. Esta es la historia de CERAMIS y la gente que hay detrás."
+  description="Somos una agencia joven de Palma que solo trabaja con bares, cafeterías y restaurantes. Conoce al equipo y la historia de CERAMIS."
 >
   <section class="about-hero">
     <div class="container">
@@ -41,13 +47,17 @@ import { nameStory, team, whyHospitality } from '@/data/about';
         <Fragment slot="title">Por qué nos llamamos <em>CERAMIS</em>.</Fragment>
       </SectionHeader>
       <div class="about-story__body" data-reveal>
-        {nameStory.paragraphs.map((p) => <p>{p}</p>)}
-        <figure class="about-story__quote">
-          <blockquote>
-            <p>“{nameStory.quote}”</p>
-          </blockquote>
-          <figcaption>{nameStory.quoteAuthor}</figcaption>
-        </figure>
+        {story.map((p) => <p>{p}</p>)}
+        {
+          showQuote && (
+            <figure class="about-story__quote">
+              <blockquote>
+                <p>“{nameStory.quote}”</p>
+              </blockquote>
+              <figcaption>{nameStory.quoteAuthor}</figcaption>
+            </figure>
+          )
+        }
       </div>
     </div>
   </section>
@@ -56,7 +66,7 @@ import { nameStory, team, whyHospitality } from '@/data/about';
     <div class="container">
       <SectionHeader eyebrow="Valores" id="valores-titulo">
         <Fragment slot="title">Siete letras, <em>catorce</em> palabras.</Fragment>
-        Cada letra del nombre son dos palabras. Así trabajamos.
+        Cada letra guarda dos palabras: la primera forma nuestro lema y la segunda dice cómo lo cumplimos.
       </SectionHeader>
       <ol class="about-values" role="list">
         {
@@ -77,33 +87,35 @@ import { nameStory, team, whyHospitality } from '@/data/about';
     </div>
   </section>
 
-  <section class="about-section about-section--sand" aria-labelledby="equipo-titulo">
-    <div class="container">
-      <SectionHeader eyebrow="Equipo" id="equipo-titulo">
-        <Fragment slot="title">Las personas detrás de <em>tu</em> marketing.</Fragment>
-      </SectionHeader>
-      <ul class="about-team" role="list">
-        {
-          team.map((m) => (
-            <li class="about-member" data-reveal>
-              <div class="about-member__photo">
-                {m.photo ? (
-                  <Image src={m.photo} alt={`Foto de ${m.name}`} widths={[320, 640]} sizes="(min-width: 900px) 30vw, 100vw" />
-                ) : (
-                  <img class="about-member__placeholder" src="/brand/ceramis-logo-tinta.svg" alt="" width="160" height="160" loading="lazy" />
-                )}
-              </div>
-              <h3 class="h4">{m.name}</h3>
-              <p class="about-member__role">{m.role}</p>
-              <p class="about-member__bio">{m.bio}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+  {
+    members.length > 0 && (
+      <section class="about-section about-section--sand" aria-labelledby="equipo-titulo">
+        <div class="container">
+          <SectionHeader eyebrow="Equipo" id="equipo-titulo">
+            <Fragment slot="title">Las personas detrás de <em>tu</em> marketing.</Fragment>
+          </SectionHeader>
+          <ul class="about-team" role="list">
+            {members.map((m) => (
+                <li class="about-member" data-reveal>
+                  <div class="about-member__photo">
+                    {m.photo ? (
+                      <Image src={m.photo} alt={`Foto de ${m.name}`} widths={[320, 640]} sizes="(min-width: 900px) 30vw, 100vw" />
+                    ) : (
+                      <img class="about-member__placeholder" src="/brand/ceramis-logo-tinta.svg" alt="" width="160" height="160" loading="lazy" />
+                    )}
+                  </div>
+                  <h3 class="h4">{m.name}</h3>
+                  <p class="about-member__role">{m.role}</p>
+                  <p class="about-member__bio">{m.bio}</p>
+                </li>
+              ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
-  <section class="about-section" aria-labelledby="hosteleria-titulo">
+  <section class:list={['about-section', members.length === 0 && 'about-section--sand']} aria-labelledby="hosteleria-titulo">
     <div class="container">
       <SectionHeader eyebrow="Por qué solo hostelería" id="hosteleria-titulo">
         <Fragment slot="title">Un solo sector. <em>Todo</em> nuestro foco.</Fragment>

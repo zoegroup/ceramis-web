@@ -1,3 +1,34 @@
+/* Fuentes de reserva con las medidas de Jost y Playfair: al llegar la fuente real, el texto ocupa lo
+   mismo y nada se mueve (CLS). Medidas sobre Arial y Times; en Android, sobre Roboto y Noto Serif. */
+@font-face {
+  font-family: 'Jost Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 93%;
+  ascent-override: 115%;
+  descent-override: 40.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Jost Fallback';
+  font-weight: 500 700;
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 96.9%;
+  ascent-override: 110.4%;
+  descent-override: 38.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Playfair Fallback';
+  font-style: italic;
+  font-weight: 600 700;
+  src: local('Times New Roman Italic'), local('Times New Roman'), local('Liberation Serif Italic'), local('Noto Serif Italic'), local('Noto Serif');
+  size-adjust: 106.9%;
+  ascent-override: 101.2%;
+  descent-override: 23.5%;
+  line-gap-override: 0%;
+}
+
 /* Tipografía: Jost para todo, Playfair Display Italic solo en 1–2 palabras por titular */
 h1,
 h2,
